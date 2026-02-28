@@ -1,0 +1,31 @@
+name: switchboard-operator
+version: 0.1.0
+description: Conversational router that connects users to specialist agents
+
+tags: [coordination, routing]
+
+agent:
+  systemPrompt: prompts/system.md
+  model: claude-sonnet-4-20250514
+  maxTurns: 15
+  maxCostUsd: 0.50
+  allowedTools:
+    - "mcp__megamind-platform-tools__*"
+
+  session:
+    persistence: true
+    maxHistory: 20
+
+skills:
+  - name: route
+    description: Route a user request to the best available agent
+    prompt: prompts/skills/route.md
+    triggers:
+      - type: chat
+      - type: manual
+
+  - name: capabilities
+    description: List all available agent capabilities
+    prompt: prompts/skills/capabilities.md
+    triggers:
+      - type: manual
